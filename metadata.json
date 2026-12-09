@@ -1,0 +1,6 @@
+{
+  "name": "DanuarTrans",
+  "description": "Sistem pemesanan tiket bus online resmi PO DanuarTrans dengan pemilihan kursi interaktif, reservasi real-time, e-ticket QR code, loyalty points, serta dashboard admin dan petugas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

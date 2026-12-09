@@ -1,0 +1,310 @@
+// ============================================================================
+// DanuarTrans — Database Markup Language (DBML)
+// Paste file ini ke https://dbdiagram.io untuk generate visual ERD (PNG/SVG/PDF)
+// Sistem Pemesanan Tiket Bus Online Single-PO (16 Tabel Relasional)
+// ============================================================================
+
+Project DanuarTrans {
+  database_type: 'PostgreSQL'
+  Note: 'Sistem Pemesanan Tiket Bus Eksekutif Online untuk PO DanuarTrans (Single-PO)'
+}
+
+Enum user_role {
+  customer
+  admin
+  petugas
+}
+
+Enum seat_layout_type {
+  "2-2"
+  "2-1"
+  "1-1"
+}
+
+Enum bus_status {
+  active
+  maintenance
+}
+
+Enum schedule_status {
+  scheduled
+  boarding
+  departed
+  cancelled
+}
+
+Enum seat_status {
+  available
+  reserved
+  booked
+}
+
+Enum voucher_discount_type {
+  percent
+  fixed
+}
+
+Enum booking_status {
+  pending
+  confirmed
+  cancelled
+  expired
+}
+
+Enum id_doc_type {
+  KTP
+  SIM
+  Paspor
+}
+
+Enum payment_method {
+  QRIS
+  VA_BCA
+  VA_MANDIRI
+  VA_BNI
+  EWALLET_GOPAY
+  EWALLET_OVO
+}
+
+Enum payment_status {
+  pending
+  paid
+  failed
+  expired
+}
+
+Enum ticket_status {
+  active
+  checked_in
+  cancelled
+}
+
+Enum loyalty_type {
+  earn
+  redeem
+  bonus
+}
+
+Enum notification_type {
+  booking
+  payment
+  promo
+  checkin
+}
+
+// ----------------------------------------------------------------------------
+// 1. MASTER PENGGUNA & HAK AKSES
+// ----------------------------------------------------------------------------
+Table users {
+  id bigserial [pk]
+  name varchar(120) [not null]
+  email varchar(160) [not null, unique]
+  phone varchar(30) [not null]
+  password_hash text [not null]
+  role user_role [not null, default: 'customer']
+  created_at timestamptz [not null, default: `now()`]
+}
+
+// ----------------------------------------------------------------------------
+// 2. MASTER ARMADA, TERMINAL, RUTE & JADWAL
+// ----------------------------------------------------------------------------
+Table bus_classes {
+  id bigserial [pk]
+  name varchar(80) [not null, unique]
+  seat_layout seat_layout_type [not null]
+  base_multiplier numeric(5,2) [not null, default: 1.00]
+  facilities jsonb [not null]
+  description text [not null]
+}
+
+Table buses {
+  id bigserial [pk]
+  bus_class_id bigint [not null, ref: > bus_classes.id]
+  code varchar(30) [not null, unique]
+  plate_number varchar(25) [not null, unique]
+  name varchar(120) [not null]
+  total_seats integer [not null]
+  status bus_status [not null, default: 'active']
+}
+
+Table terminals {
+  id bigserial [pk]
+  city varchar(80) [not null]
+  name varchar(140) [not null]
+  code varchar(10) [not null, unique]
+  address text [not null]
+}
+
+Table routes {
+  id bigserial [pk]
+  origin_terminal_id bigint [not null, ref: > terminals.id]
+  destination_terminal_id bigint [not null, ref: > terminals.id]
+  distance_km integer [not null]
+  estimated_minutes integer [not null]
+  base_price integer [not null]
+  is_popular boolean [not null, default: false]
+}
+
+Table schedules {
+  id bigserial [pk]
+  route_id bigint [not null, ref: > routes.id]
+  bus_id bigint [not null, ref: > buses.id]
+  departure_time timestamptz [not null]
+  arrival_time timestamptz [not null]
+  price integer [not null]
+  status schedule_status [not null, default: 'scheduled']
+
+  Indexes {
+    (route_id, departure_time) [name: 'idx_schedules_route_departure']
+  }
+}
+
+Table seats {
+  id bigserial [pk]
+  schedule_id bigint [not null, ref: > schedules.id]
+  seat_number varchar(10) [not null]
+  row_num integer [not null]
+  col_num integer [not null]
+  aisle_after_col integer [not null]
+  status seat_status [not null, default: 'available']
+  reserved_by_user_id bigint [ref: > users.id]
+  reserved_by_session varchar(120)
+  reserved_until timestamptz
+
+  Indexes {
+    (schedule_id, seat_number) [unique]
+    (schedule_id, status) [name: 'idx_seats_schedule_status']
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 3. PROMO, BOOKING & PEMBAYARAN
+// ----------------------------------------------------------------------------
+Table vouchers {
+  id bigserial [pk]
+  code varchar(40) [not null, unique]
+  title varchar(140) [not null]
+  description text [not null]
+  discount_type voucher_discount_type [not null]
+  discount_value integer [not null]
+  max_discount integer [not null, default: 0]
+  min_purchase integer [not null, default: 0]
+  quota integer [not null, default: 0]
+  used_count integer [not null, default: 0]
+  valid_until timestamptz [not null]
+  is_active boolean [not null, default: true]
+}
+
+Table bookings {
+  id bigserial [pk]
+  booking_code varchar(32) [not null, unique]
+  user_id bigint [not null, ref: > users.id]
+  schedule_id bigint [not null, ref: > schedules.id]
+  contact_name varchar(120) [not null]
+  contact_email varchar(160) [not null]
+  contact_phone varchar(30) [not null]
+  voucher_id bigint [ref: > vouchers.id]
+  voucher_code varchar(40)
+  subtotal integer [not null]
+  discount_amount integer [not null, default: 0]
+  points_redeemed integer [not null, default: 0]
+  points_discount integer [not null, default: 0]
+  total_amount integer [not null]
+  status booking_status [not null, default: 'pending']
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null, default: `now()`]
+
+  Indexes {
+    (user_id, created_at) [name: 'idx_bookings_user']
+  }
+}
+
+Table booking_details {
+  id bigserial [pk]
+  booking_id bigint [not null, ref: > bookings.id]
+  seat_id bigint [not null, ref: > seats.id]
+  seat_number varchar(10) [not null]
+  passenger_name varchar(120) [not null]
+  passenger_id_type id_doc_type [not null]
+  passenger_id_number varchar(40) [not null]
+  passenger_phone varchar(30) [not null]
+  fare integer [not null]
+
+  Indexes {
+    (booking_id, seat_id) [unique]
+  }
+}
+
+Table payments {
+  id bigserial [pk]
+  booking_id bigint [not null, unique, ref: - bookings.id]
+  payment_code varchar(40) [not null, unique]
+  method payment_method [not null]
+  amount integer [not null]
+  status payment_status [not null, default: 'pending']
+  paid_at timestamptz
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+// ----------------------------------------------------------------------------
+// 4. E-TICKET, CHECK-IN PETUGAS, LOYALITAS, ULASAN & NOTIFIKASI
+// ----------------------------------------------------------------------------
+Table tickets {
+  id bigserial [pk]
+  booking_id bigint [not null, unique, ref: - bookings.id]
+  ticket_number varchar(40) [not null, unique]
+  qr_token varchar(120) [not null, unique]
+  status ticket_status [not null, default: 'active']
+  issued_at timestamptz [not null, default: `now()`]
+
+  Indexes {
+    (qr_token) [name: 'idx_tickets_qr_token']
+  }
+}
+
+Table check_ins {
+  id bigserial [pk]
+  ticket_id bigint [not null, unique, ref: - tickets.id]
+  officer_id bigint [not null, ref: > users.id]
+  checked_in_at timestamptz [not null, default: `now()`]
+  terminal_note text [not null]
+
+  Indexes {
+    (officer_id, checked_in_at) [name: 'idx_check_ins_officer']
+  }
+}
+
+Table loyalty_points {
+  id bigserial [pk]
+  user_id bigint [not null, ref: > users.id]
+  booking_id bigint [ref: > bookings.id]
+  points integer [not null]
+  type loyalty_type [not null]
+  description text [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table reviews {
+  id bigserial [pk]
+  user_id bigint [not null, ref: > users.id]
+  booking_id bigint [not null, unique, ref: - bookings.id]
+  route_id bigint [not null, ref: > routes.id]
+  rating integer [not null]
+  comment text [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table notifications {
+  id bigserial [pk]
+  user_id bigint [not null, ref: > users.id]
+  title varchar(140) [not null]
+  message text [not null]
+  type notification_type [not null]
+  is_read boolean [not null, default: false]
+  created_at timestamptz [not null, default: `now()`]
+
+  Indexes {
+    (user_id, is_read, created_at) [name: 'idx_notifications_user_read']
+  }
+}

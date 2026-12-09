@@ -1,0 +1,961 @@
+<mxfile host="app.diagrams.net" modified="2026-12-02T14:42:00.000Z" agent="DanuarTrans" version="24.7.17" type="device">
+  <diagram id="erd_danuartrans" name="1. ERD (16 Tabel)">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v_2" value="DanuarTrans — Entity Relationship Diagram (Single-PO · 16 Tabel PostgreSQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=16;fontStyle=1;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="20" width="1560" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v_3" value="Keterangan Notasi &amp; Domain" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=28;fillColor=#F5F7FB;fontColor=#101B35;strokeColor=#CBD5E1;rounded=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="90" width="270" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="v_4" value="Master PO (Navy #101B35)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#101B35;" vertex="1" parent="v_3">
+          <mxGeometry x="0" y="34" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v_5" value="Transaksi &amp; Locking (Blue #2457D6)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="v_3">
+          <mxGeometry x="0" y="59" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v_6" value="Tiket, Check-In &amp; Promo (Orange #D96B27)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#D96B27;" vertex="1" parent="v_3">
+          <mxGeometry x="0" y="84" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v_7" value="PK = Primary Key · FK = Foreign Key · UK = Unique" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#334155;" vertex="1" parent="v_3">
+          <mxGeometry x="0" y="109" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="v_8" value="Garis Biru = 1:N  |  Garis Oranye = 1:1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=10;fontSize=11;fontStyle=1;fontColor=#475569;" vertex="1" parent="v_3">
+          <mxGeometry x="0" y="134" width="270" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bus_classes" value="bus_classes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="270" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="v_9" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_bus_classes">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_10" value="[UK] name : varchar(80)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_bus_classes">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_11" value="      seat_layout : 2-2 | 2-1 | 1-1" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bus_classes">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_12" value="      base_multiplier : numeric(5,2)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bus_classes">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_13" value="      facilities : jsonb" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bus_classes">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_14" value="      description : text" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bus_classes">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_buses" value="buses" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="270" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_15" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_16" value="[FK] bus_class_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_17" value="[UK] code : varchar(30)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_18" value="[UK] plate_number : varchar(25)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_19" value="      name : varchar(120)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_20" value="      total_seats : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_21" value="      status : active | maintenance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_buses">
+          <mxGeometry x="1" y="156" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_terminals" value="terminals" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="270" height="143" as="geometry" />
+        </mxCell>
+        <mxCell id="v_22" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_terminals">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_23" value="      city : varchar(80)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_terminals">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_24" value="      name : varchar(140)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_terminals">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_25" value="[UK] code : varchar(10)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_terminals">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_26" value="      address : text" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_terminals">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_routes" value="routes" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="710" width="270" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_27" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_28" value="[FK] origin_terminal_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_29" value="[FK] destination_terminal_id : bigint" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_30" value="      distance_km : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_31" value="      estimated_minutes : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_32" value="      base_price : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_33" value="      is_popular : boolean" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_routes">
+          <mxGeometry x="1" y="156" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_vouchers" value="vouchers" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#D96B27;fontColor=#FFFFFF;strokeColor=#D96B27;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="950" width="270" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="v_34" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_35" value="[UK] code : varchar(40)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_36" value="      title : varchar(140)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_37" value="      description : text" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_38" value="      discount_type : percent | fixed" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_39" value="      discount_value : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_40" value="      max_discount : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="156" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_41" value="      min_purchase : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="177" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_42" value="      quota : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="198" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_43" value="      used_count : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="219" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_44" value="      valid_until : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="240" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_45" value="      is_active : boolean" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_vouchers">
+          <mxGeometry x="1" y="261" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_schedules" value="schedules" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="470" y="390" width="270" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_46" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_47" value="[FK] route_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_48" value="[FK] bus_id : bigint" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_49" value="      departure_time : timestamptz" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_50" value="      arrival_time : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_51" value="      price : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_52" value="      status : scheduled | ..." style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_schedules">
+          <mxGeometry x="1" y="156" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_seats" value="seats" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#2457D6;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="470" y="670" width="270" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="v_53" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_54" value="[FK] schedule_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_55" value="[UK] seat_number : varchar(10)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_56" value="      row_num : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_57" value="      col_num : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_58" value="      aisle_after_col : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_59" value="      status : available | reserved | booked" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="156" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_60" value="[FK] reserved_by_user_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="177" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_61" value="      reserved_by_session : varchar(120)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="198" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_62" value="      reserved_until : timestamptz" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_seats">
+          <mxGeometry x="1" y="219" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_reviews" value="reviews" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#D96B27;fontColor=#FFFFFF;strokeColor=#D96B27;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="470" y="1020" width="270" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_63" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="30" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_64" value="[FK] user_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="51" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_65" value="[FK,UK] booking_id : bigint (1:1)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="72" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_66" value="[FK] route_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="93" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_67" value="      rating : integer (1..5)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="114" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_68" value="      comment : text" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="135" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_69" value="      created_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_reviews">
+          <mxGeometry x="1" y="156" width="268" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_users" value="users" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="90" width="280" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_70" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="30" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_71" value="      name : varchar(120)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="51" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_72" value="[UK] email : varchar(160)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="72" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_73" value="      phone : varchar(30)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="93" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_74" value="      password_hash : text" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="114" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_75" value="      role : customer | admin | petugas" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="135" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_76" value="      created_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_users">
+          <mxGeometry x="1" y="156" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_bookings" value="bookings" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#2457D6;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="370" width="280" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="v_77" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="30" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_78" value="[UK] booking_code : varchar(32)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="51" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_79" value="[FK] user_id : bigint" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="72" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_80" value="[FK] schedule_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="93" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_81" value="      contact_name : varchar(120)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="114" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_82" value="      contact_email : varchar(160)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="135" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_83" value="      contact_phone : varchar(30)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="156" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_84" value="[FK] voucher_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="177" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_85" value="      voucher_code : varchar(40)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="198" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_86" value="      subtotal : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="219" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_87" value="      discount_amount : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="240" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_88" value="      points_redeemed : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="261" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_89" value="      points_discount : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="282" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_90" value="      total_amount : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="303" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_91" value="      status : pending | confirmed | ..." style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="324" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_92" value="      expires_at : timestamptz" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="345" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_93" value="      created_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_bookings">
+          <mxGeometry x="1" y="366" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_booking_details" value="booking_details" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#2457D6;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="900" y="860" width="280" height="227" as="geometry" />
+        </mxCell>
+        <mxCell id="v_94" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="30" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_95" value="[FK] booking_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="51" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_96" value="[FK] seat_id : bigint" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="72" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_97" value="      seat_number : varchar(10)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="93" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_98" value="      passenger_name : varchar(120)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="114" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_99" value="      passenger_id_type : KTP | SIM | Paspor" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="135" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_100" value="      passenger_id_number : varchar(40)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="156" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_101" value="      passenger_phone : varchar(30)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="177" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_102" value="      fare : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_booking_details">
+          <mxGeometry x="1" y="198" width="278" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_notifications" value="notifications" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#D96B27;fontColor=#FFFFFF;strokeColor=#D96B27;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="90" width="260" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_103" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="30" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_104" value="[FK] user_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="51" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_105" value="      title : varchar(140)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="72" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_106" value="      message : text" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="93" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_107" value="      type : booking | payment | ..." style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="114" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_108" value="      is_read : boolean" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="135" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_109" value="      created_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_notifications">
+          <mxGeometry x="1" y="156" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_loyalty_points" value="loyalty_points" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#D96B27;fontColor=#FFFFFF;strokeColor=#D96B27;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="310" width="260" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="v_110" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="30" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_111" value="[FK] user_id : bigint" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="51" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_112" value="[FK] booking_id : bigint" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="72" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_113" value="      points : integer" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="93" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_114" value="      type : earn | redeem | bonus" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="114" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_115" value="      description : text" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="135" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_116" value="      created_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_loyalty_points">
+          <mxGeometry x="1" y="156" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_payments" value="payments" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#2457D6;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="540" width="260" height="227" as="geometry" />
+        </mxCell>
+        <mxCell id="v_117" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="30" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_118" value="[FK,UK] booking_id : bigint (1:1)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="51" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_119" value="[UK] payment_code : varchar(40)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="72" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_120" value="      method : QRIS | VA_* | EWALLET_*" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="93" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_121" value="      amount : integer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="114" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_122" value="      status : pending | paid | ..." style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="135" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_123" value="      paid_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="156" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_124" value="      expires_at : timestamptz" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="177" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_125" value="      created_at : timestamptz" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_payments">
+          <mxGeometry x="1" y="198" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tickets" value="tickets" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#D96B27;fontColor=#FFFFFF;strokeColor=#D96B27;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="810" width="260" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="v_126" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_tickets">
+          <mxGeometry x="1" y="30" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_127" value="[FK,UK] booking_id : bigint (1:1)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_tickets">
+          <mxGeometry x="1" y="51" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_128" value="[UK] ticket_number : varchar(40)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_tickets">
+          <mxGeometry x="1" y="72" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_129" value="[UK] qr_token : varchar(120)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#334155;" vertex="1" parent="tbl_tickets">
+          <mxGeometry x="1" y="93" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_130" value="      status : active | checked_in | ..." style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_tickets">
+          <mxGeometry x="1" y="114" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_131" value="      issued_at : timestamptz" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_tickets">
+          <mxGeometry x="1" y="135" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_check_ins" value="check_ins" style="swimlane;fontStyle=1;align=center;verticalAlign=top;horizontal=1;startSize=30;collapsible=0;fillColor=#D96B27;fontColor=#FFFFFF;strokeColor=#D96B27;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="1020" width="260" height="143" as="geometry" />
+        </mxCell>
+        <mxCell id="v_132" value="[PK] id : bigserial" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#101B35;" vertex="1" parent="tbl_check_ins">
+          <mxGeometry x="1" y="30" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_133" value="[FK,UK] ticket_id : bigint (1:1)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_check_ins">
+          <mxGeometry x="1" y="51" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_134" value="[FK] officer_id : bigint" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=1;fontColor=#2457D6;" vertex="1" parent="tbl_check_ins">
+          <mxGeometry x="1" y="72" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_135" value="      checked_in_at : timestamptz" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_check_ins">
+          <mxGeometry x="1" y="93" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="v_136" value="      terminal_note : text" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;fontSize=11;fontFamily=Courier New;fontStyle=0;fontColor=#334155;" vertex="1" parent="tbl_check_ins">
+          <mxGeometry x="1" y="114" width="258" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="e_137" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_bus_classes" target="tbl_buses">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_138" value="origin / dest (1:N)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_terminals" target="tbl_routes">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_139" value="1:N armada" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.3;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_buses" target="tbl_schedules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="380" />
+              <mxPoint x="390" y="444" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_140" value="1:N rute" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.7;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_routes" target="tbl_schedules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="764" />
+              <mxPoint x="410" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_141" value="1:N kursi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_schedules" target="tbl_seats">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_142" value="1:N order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_users" target="tbl_bookings">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_143" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_schedules" target="tbl_bookings">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_144" value="0..N promo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.6;entryX=0;entryY=0.85;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_vouchers" target="tbl_bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="1117" />
+              <mxPoint x="820" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_145" value="hold sementara" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.6;entryX=1;entryY=0.2;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_users" target="tbl_seats">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="197" />
+              <mxPoint x="810" y="718" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_146" value="1:N rincian" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_bookings" target="tbl_booking_details">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_147" value="1:N alokasi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.4;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_seats" target="tbl_booking_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="837" />
+              <mxPoint x="810" y="947" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_148" value="1:1 tagihan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.55;entryX=0;entryY=0.4;startArrow=ERonlyOne;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeColor=#D96B27;strokeWidth=1.7;fontSize=10;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_bookings" target="tbl_payments">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_149" value="1:1 e-ticket" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;startArrow=ERonlyOne;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeColor=#D96B27;strokeWidth=1.7;fontSize=10;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_bookings" target="tbl_tickets">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1265" y="653" />
+              <mxPoint x="1265" y="889" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_150" value="1:1 single-use" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERonlyOne;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeColor=#D96B27;strokeWidth=1.7;fontSize=10;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_tickets" target="tbl_check_ins">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_151" value="officer (1:N)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;entryX=1;entryY=0.5;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_users" target="tbl_check_ins">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="135" />
+              <mxPoint x="1720" y="1089" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_152" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.45;entryX=0;entryY=0.45;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_users" target="tbl_notifications">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_153" value="1:N poin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.8;entryX=0;entryY=0.3;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_users" target="tbl_loyalty_points">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="233" />
+              <mxPoint x="1270" y="364" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_154" value="earn/redeem" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.7;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_bookings" target="tbl_loyalty_points">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="464" />
+              <mxPoint x="1270" y="434" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_155" value="1:1 ulasan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.92;entryX=1;entryY=0.35;startArrow=ERonlyOne;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeColor=#D96B27;strokeWidth=1.7;fontSize=10;fontColor=#9A3412;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_bookings" target="tbl_reviews">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="718" />
+              <mxPoint x="845" y="1082" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_156" value="1:N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.55;startArrow=ERone;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#2457D6;strokeWidth=1.5;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_routes" target="tbl_reviews">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="1320" />
+              <mxPoint x="410" y="1320" />
+              <mxPoint x="410" y="1118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="usecase_dfd" name="2. Use Case &amp; DFD Level 1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1980" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v_2" value="DanuarTrans — Use Case Diagram &amp; Data Flow Diagram (DFD Level 1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=16;fontStyle=1;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1880" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v_3" value="Sistem Pemesanan Tiket Bus DanuarTrans (Single-PO)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=2;fontSize=14;fontStyle=1;fontColor=#101B35;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="240" y="95" width="440" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="v_4" value="Pelanggan" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#2457D6;strokeColor=#101B35;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="70" y="260" width="45" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="v_5" value="Sweeper Timer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#2457D6;strokeColor=#101B35;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="70" y="540" width="45" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="v_6" value="Petugas Terminal" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#2457D6;strokeColor=#101B35;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="760" y="610" width="45" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="v_7" value="Admin PO" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#2457D6;strokeColor=#101B35;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="760" y="800" width="45" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="v_8" value="Cari Jadwal &amp; Filter Kelas/Harga" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="155" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_9" value="Pilih Kursi &amp; Lock 10 Menit" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="245" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_10" value="Checkout, Voucher &amp; Poin Reward" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="335" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_11" value="Pembayaran &amp; Unduh E-Ticket PDF" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="425" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_12" value="Riwayat Tiket, Profil &amp; Ulasan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="515" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_13" value="Bebaskan Kursi &amp; Booking Kedaluwarsa" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D96B27;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#9A3412;" vertex="1" parent="1">
+          <mxGeometry x="320" y="610" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_14" value="Verifikasi QR &amp; Check-In Tunggal" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#D96B27;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#9A3412;" vertex="1" parent="1">
+          <mxGeometry x="320" y="705" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v_15" value="CRUD Bus, Terminal, Rute, Jadwal, Voucher" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="800" width="280" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="v_16" value="Statistik Penjualan &amp; Ekspor CSV" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.5;fontSize=12;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="320" y="895" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_4" target="v_8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_4" target="v_9">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_4" target="v_10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_4" target="v_11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_4" target="v_12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_5" target="v_13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_6" target="v_14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_7" target="v_15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="v_7" target="v_16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_26" value="Data Flow Diagram (DFD Level 1)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=14;fontStyle=1;fontColor=#101B35;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="920" y="95" width="1000" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="v_27" value="Pelanggan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="200" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v_28" value="Petugas Terminal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="690" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v_29" value="Admin PO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="890" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v_30" value="1.0
+Pencarian &amp;
+Seat Locking" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#1E40AF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="170" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v_31" value="2.0
+Checkout &amp;
+Pembayaran" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#1E40AF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="390" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v_32" value="3.0
+E-Ticket QR &amp;
+Check-In" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#1E40AF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="660" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v_33" value="4.0
+Manajemen PO
+&amp; Laporan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2457D6;fontColor=#FFFFFF;strokeColor=#1E40AF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="860" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v_34" value="D1 | Master Bus, Terminal, Rute, Jadwal" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#D96B27;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="190" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v_35" value="D2 | Inventaris Kursi &amp; Reservasi" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#D96B27;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="310" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v_36" value="D3 | Booking, Voucher &amp; Pembayaran" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#D96B27;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="490" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="v_37" value="D4 | Tiket QR, Check-In, Poin &amp; Ulasan" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#D96B27;strokeWidth=2;fontSize=11;fontStyle=1;fontColor=#101B35;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="685" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_38" value="Rute, tgl, pilih kursi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_27" target="v_30">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_39" value="Data penumpang, voucher" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_27" target="v_31">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_40" value="E-Ticket QR &amp; PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_32" target="v_27">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="710" />
+              <mxPoint x="1150" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_41" value="Scan QR / validasi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_28" target="v_32">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_42" value="CRUD master &amp; ekspor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_29" target="v_33">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_43" value="Jadwal &amp; kelas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_34" target="v_30">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_44" value="Lock 10m" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_30" target="v_35">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_45" value="Kursi terkunci" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_35" target="v_31">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_46" value="Order &amp; status bayar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_31" target="v_36">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_47" value="Lunas (paid)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_36" target="v_32">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_48" value="Terbit tiket &amp; check-in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_32" target="v_37">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_49" value="Kelola armada/jadwal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_33" target="v_34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1900" y="910" />
+              <mxPoint x="1900" y="214" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_50" value="Data omzet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_36" target="v_33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="520" />
+              <mxPoint x="1510" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_51" value="Log boarding" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.4;fontSize=10;fontColor=#1E293B;labelBackgroundColor=#F8FAFC;" edge="1" parent="1" source="v_37" target="v_33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="710" />
+              <mxPoint x="1540" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flowcharts" name="3. Flowchart Booking &amp; Check-In">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v_2" value="DanuarTrans — Flowchart Alur Booking (Anti Double-Booking) &amp; Check-In Tunggal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=16;fontStyle=1;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1700" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v_3" value="A. Alur Pemesanan Tiket, Seat Locking &amp; Pembayaran" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=14;fontStyle=1;fontColor=#101B35;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="820" height="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="v_4" value="Mulai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="145" width="140" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v_5" value="Cari Rute, Tanggal &amp; Filter Jadwal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="215" width="270" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v_6" value="Pilih Kursi di Peta Interaktif (2-2 / 2-1 / 1-1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="295" width="270" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v_7" value="Kursi available atau
+hold sudah expired?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="275" y="380" width="210" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="v_8" value="Tolak (409 Conflict):
+Kursi sedang ditahan/terisi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#991B1B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="398" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v_9" value="Kunci Kursi 10 Menit (reserved_until)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="505" width="270" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v_10" value="Checkout: Data Penumpang, Voucher &amp; Poin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="585" width="270" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v_11" value="Hasil Simulasi
+Pembayaran?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="670" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="v_12" value="Booking = expired/cancelled
+Bebaskan Kursi -&gt; available" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#991B1B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="685" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v_13" value="Booking = confirmed, Kursi = booked
+Tambah Poin &amp; Terbit E-Ticket QR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="235" y="795" width="290" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v_14" value="Tampilkan QR Code, Cetak / Unduh PDF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="245" y="890" width="270" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v_15" value="Selesai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="975" width="140" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_4" target="v_5">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_5" target="v_6">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_6" target="v_7">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_7" target="v_8">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_7" target="v_9">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_9" target="v_10">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_10" target="v_11">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" value="Failed / Expired" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_11" target="v_12">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" value="Paid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_11" target="v_13">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_13" target="v_14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_14" target="v_15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_27" value="B. Alur Verifikasi QR &amp; Pencegahan Check-In Ganda (Petugas Terminal)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=14;fontStyle=1;fontColor=#101B35;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="920" y="90" width="820" height="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="v_28" value="Mulai (Petugas Login)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="150" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="v_29" value="Scan / Input QR Token atau Kode Booking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="230" width="270" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="v_30" value="Tiket ditemukan &amp;
+Booking confirmed?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="325" width="210" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="v_31" value="Tolak: Tiket tidak valid
+atau belum dibayar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#991B1B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1465" y="344" width="230" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="v_32" value="Sudah ada di check_ins
+(status = checked_in)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="470" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v_33" value="Tolak (409 Conflict):
+Tiket sudah dipakai!
+Check-in ganda ditolak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#991B1B;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1465" y="482" width="230" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="v_34" value="Transaksi Atomik:
+INSERT check_ins (UNIQUE ticket_id)
+UPDATE tickets.status = checked_in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="620" width="290" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="v_35" value="Kirim Notifikasi Boarding ke Pelanggan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2457D6;strokeWidth=1.8;fontColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="735" width="270" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="v_36" value="Penumpang Naik Bus (Selesai)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#101B35;fontColor=#FFFFFF;strokeColor=#101B35;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="830" width="220" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="e_37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_28" target="v_29">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_29" target="v_30">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_39" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_30" target="v_31">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_40" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_30" target="v_32">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_41" value="Ya (Sudah Terpakai)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_32" target="v_33">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_42" value="Belum" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_32" target="v_34">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_34" target="v_35">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2457D6;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="v_35" target="v_36">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
